@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Pipeline Tool</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- header -->
+      <header class="app-header">
+        <h1>🔧 Data Pipeline Tool</h1>
+        <p class="app-subtitle">Upload CSV, transform data, download hasil</p>
+      </header>
+
+      <div class="app-body">
+        <!-- Sidebar: Controls -->
+        <aside class="sidebar">
+          <!-- Upload -->
+          <div class="sidebar-section">
+            <h3 class="sidebar-title">🗂️ Upload CSV</h3>
+            <label class="btn-upload" for="csvFile">Pilih File</label>
+            <input type="file" id="csvFile" accept=".csv" hidden />
+            <p class="file-name" id="fileName">Belum ada file</p>
+          </div>
+
+          <div class="sidebar-divider"></div>
+
+          <!-- Filter Transform -->
+          <div class="sidebar-section">
+            <h3 class="sidebar-title">🔍 Filter Baris</h3>
+            <select id="filterColumn" class="sidebar-input">
+              <option value="">-- Pilih Kolom --</option>
+            </select>
+            <select id="filterOp" class="sidebar-input">
+              <option value="contains">contains</option>
+              <option value="equals">equals</option>
+              <option value="gt">lebih dari (&gt;)</option>
+              <option value="lt">kurang dari (&lt;)</option>
+              <option value="gte">lebih dari sama (&gt;=)</option>
+              <option value="lte">kurang dari sama (&lt;=)</option>
+            </select>
+            <input
+              type="text"
+              id="filterValue"
+              class="sidebar-input"
+              placeholder="Nilai..."
+            />
+            <button class="btn-apply" id="btnFilter">+ Terapkan Filter</button>
+          </div>
+
+          <div class="sidebar-divider"></div>
+
+          <!-- Sort Transform -->
+          <div class="sidebar-section">
+            <h3 class="sidebar-title">↕️ Sort</h3>
+            <select id="sortColumn" class="sidebar-input">
+              <option value="">-- Pilih Kolom --</option>
+            </select>
+            <select id="sortDir" class="sidebar-input">
+              <option value="asc">Ascending (A->Z)</option>
+              <option value="desc">Descending (Z->A)</option>
+            </select>
+            <button class="btn-apply" id="btnSort">+ Terapkan Sort</button>
+          </div>
+
+          <div class="sidebar-divider"></div>
+
+          <!-- Slice Transfrom -->
+          <div class="sidebar-section">
+            <h3 class="sidebar-title">✂️ Slice</h3>
+            <input
+              type="number"
+              id="sliceN"
+              class="sidebar-input"
+              placeholder="Ambil N baris pertama..."
+              min="1"
+            />
+            <button class="btn-apply" id="btnSlice">+ Terapkan Slice</button>
+          </div>
+
+          <div class="sidebar-divider"></div>
+
+          <!-- Reset -->
+          <div class="sidebar-section">
+            <button class="btn-reset" id="btnReset">↺ Reset Semua</button>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+          <!-- Original Data -->
+          <section class="panel" id="panelOriginal">
+            <div class="panel-header">
+              <h2 class="panel-title">📄 Data Asli</h2>
+              <span class="panel-badge" id="badgeOriginal">0 baris</span>
+            </div>
+            <div class="table-wrapper" id="tableOriginal">
+              <p class="empty-hint">Upload file CSV untuk mulai</p>
+            </div>
+          </section>
+
+          <!-- Pipeline Steps (bonus) -->
+          <section class="panel" id="panelSteps">
+            <div class="panel-header">
+              <h2 class="panel-title">⚙️ Pipeline</h2>
+              <button class="btn-undo hidden" id="btnUndo">↩️ Undo</button>
+            </div>
+            <div id="stepsList">
+              <p class="empty-hint">Belum ada transformasi diterapkan</p>
+            </div>
+          </section>
+
+          <!-- Result Data -->
+          <section class="panel" id="panelResult">
+            <div class="panel-header">
+              <h2 class="panel-title">✅ Hasil</h2>
+              <span class="panel-badge" id="badgeResult">0 baris</span>
+            </div>
+            <div class="table-wrapper" id="tableResult">
+              <p class="empty-hint">Hasil transformasi akan muncul di sini</p>
+            </div>
+            <div class="panel-footer hidden" id="panelFooter">
+              <div class="stats" id="resultStats"></div>
+              <button class="btn-download" id="btnDownload">
+                ⬇️ Download CSV
+              </button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
