@@ -63,7 +63,7 @@ csvFile.addEventListener("change", (event) => {
 
     applyPipeline();
   };
-  render.readAsText(file);
+  reader.readAsText(file);
 });
 
 // Apply Filter
