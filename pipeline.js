@@ -74,6 +74,17 @@ export function sortRows(column, direction) {
 }
 
 /**
+ * Get first N rows
+ * @param {number} n
+ * @returns {Function}
+ */
+export function sliceRows(n) {
+  return function (data) {
+    return data.slice(0, n);
+  };
+}
+
+/**
  * Get all column names from data
  * @param {Object[]} data
  * @returns {string[]}
